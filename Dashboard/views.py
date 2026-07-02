@@ -1,7 +1,44 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect,get_object_or_404
+from .models import Student
 
 # Create your views here.
 def dashboard(request):
-    return render(request, 'dashboard.html')
+#"""we create a new variable  known as students which will store all the students from(Student)
+# then in the next line we render them in the dashboard from where we shall define in which format they will be displayed"""
+    students = Student.objects.all()
+    return render(request, 'dashboard.html',{'students':students})
 def add_student(request):
+    if request.method == "POST":
+        name = request.POST.get('name')
+        course = request.POST.get('course')
+        age = request.POST.get('age')
+        gender = request.POST.get('gender')
+        email = request.POST.get('email')
+
+        Student.objects.create(
+            name = name,
+            course = course, 
+            age = age,
+            gender = gender,
+            email = email
+
+        )
+        return redirect("dashboard")
     return render(request, 'add_student.html')
+def delete_student(request,id):
+    student = get_object_or_404(Student,id=id)
+    student.delete()
+    return redirect('dashboard')
+
+def update_student(request,student_id):
+    student = get_object_or_404(Student,id=student_id)
+    if request.method == "POST":
+        student.name = request.POST.get('name')
+        student.course = request.POST.get('course')
+        student.age = request.POST.get('age')
+        student.gender = request.POST.get('gender')
+        student.email = request.POST.get('email')
+        student.save()
+        return redirect('dashboard')
+    return render(request, "update_student.html",
+                  {'student':student})
