@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from .models import Student
+from django_daraja.mpesa.core import MpesaClient
 
 # Create your views here.
 def dashboard(request):
@@ -7,6 +8,7 @@ def dashboard(request):
 # then in the next line we render them in the dashboard from where we shall define in which format they will be displayed"""
     students = Student.objects.all()
     return render(request, 'dashboard.html',{'students':students})
+
 def add_student(request):
     if request.method == "POST":
         name = request.POST.get('name')
@@ -42,3 +44,24 @@ def update_student(request,student_id):
         return redirect('dashboard')
     return render(request, "update_student.html",
                   {'student':student})
+
+def mpesa_pay(request):
+    if request.method == "POST":
+        try:
+            phone = request.POST.get("phone")
+            amount = int(request.POST.get("amount"))
+            client = MpesaClient()
+            account_ref = "Emobilis Tech Institute"
+            desc = "School Fees Payment"
+            callback_url = "https://darajambili.herokuapp.com/express-payment"
+            response = client.stk_push(
+                phone,
+                amount,
+                account_ref,
+                desc,
+                callback_url
+            )
+            return render(request, "payment_form.html")
+        except Exception as e:
+            return render(request, "payment_form.html")
+    return render(request, "payment_form.html")

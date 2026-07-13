@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Payment form</h3>
+    <form action="" method="POST">
+            <div class="mb-3">
+                {% csrf_token %}
+                <label class="form-label">Phone number</label>
+                <input 
+                type="text"
+                name="phone"
+                class="form-control"
+                placeholder="+2547XXXXXXXX"
+                required>
+
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Amount (KES)
+                </label>
+                <input 
+                type="number"
+                name="amount"
+                class="form-control"
+                placeholder="Enter amount"
+                min="1"
+                required
+                >
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">
+                    Pay Now
+                </button>
+            </div>
+
+
+
+    </form>
+    
+</body>
+</html>
